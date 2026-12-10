@@ -19,6 +19,7 @@ import { InsightsPage } from './pages/InsightsPage';
 import { InsightArticlePage } from './pages/InsightArticlePage';
 import { AcademyPage } from './pages/AcademyPage';
 import { ContactPage } from './pages/ContactPage';
+import { FoundersClubPage } from './pages/FoundersClubPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 const setMetaContent = (selector: string, attributes: Record<string, string>, content: string) => {
@@ -211,6 +212,7 @@ export const SiteApp: React.FC = () => {
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/insights/:slug" element={<InsightArticlePage />} />
           <Route path="/academy" element={<AcademyPage onEnquireTraining={(course) => goToContact(`Academy Training: ${course}`)} />} />
+          <Route path="/foundersclub" element={<FoundersClubPage />} />
           <Route path="/contact" element={<ContactPage initialEnquiryType={initialEnquiryService} onClearInitialType={() => setInitialEnquiryService('')} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

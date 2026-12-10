@@ -568,6 +568,10 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
     title: 'Business Process Improvement Consultancy | HTB Consult',
     description: 'Find where requests get held up, map handovers and test improvements with HTB Consult. Based in Chesterfield, serving Sheffield and organisations across the UK.',
   },
+  '/foundersclub': {
+    title: 'HTB Founders Club | HTB Consult',
+    description: 'A paid membership community for aspiring and established entrepreneurs to explore ideas, challenge assumptions and decide what to test next.',
+  },
   '/contact': {
     title: 'Contact HTB Consult | Business Consultancy in Chesterfield',
     description: 'Discuss your project with our Chesterfield consultancy. Book a free 30-minute online consultation for business analysis, process improvement or digital change.',
