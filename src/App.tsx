@@ -212,7 +212,7 @@ export const SiteApp: React.FC = () => {
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/insights/:slug" element={<InsightArticlePage />} />
           <Route path="/academy" element={<AcademyPage onEnquireTraining={(course) => goToContact(`Academy Training: ${course}`)} />} />
-          <Route path="/foundersclub" element={<FoundersClubPage />} />
+          <Route path="/foundersclub" element={<FoundersClubPage onOpenPrivacy={() => setActivePolicy('privacy')} />} />
           <Route path="/contact" element={<ContactPage initialEnquiryType={initialEnquiryService} onClearInitialType={() => setInitialEnquiryService('')} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

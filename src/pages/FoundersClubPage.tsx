@@ -1,10 +1,84 @@
-import React from 'react';
+import React, { useState } from 'react';
 import tableImage from '../assets/images/founders-club/table.webp';
 import doorImage from '../assets/images/founders-club/door.webp';
 import tokenImage from '../assets/images/founders-club/founders-club-token.jpg';
 
 const serif = 'font-serif font-normal';
-const enquiryHref = 'mailto:info@htbconsults.com?subject=HTB%20Founders%20Club%20membership%20enquiry&body=Hello%20HTB%20Consult%2C%0A%0AI%20would%20like%20the%20Founders%20Club%20membership%20details.%0A%0AThe%20idea%20or%20decision%20I%20would%20bring%20is%3A%20';
+const SECTORS = ['Retail and e-commerce', 'Food and drink', 'Fashion and beauty', 'Health and wellbeing', 'Technology and software', 'Professional services', 'Creative and media', 'Education and training', 'Construction and property', 'Manufacturing', 'Hospitality and travel', 'Charity and social enterprise', 'Other'];
+const STAGES = ['Just an idea', 'Testing the idea', 'Recently launched', 'Trading and growing', 'Established business'];
+const MESSAGE_LIMIT = 500;
+
+const inputClass = 'mt-2 block w-full rounded-md border border-[#6b7280] bg-white px-4 py-3 text-base text-[#17191d] focus:border-[#142d4e] focus:outline-none focus:ring-2 focus:ring-[#c8a65a]';
+const labelClass = 'block font-bold text-[#17191d]';
+
+const FoundersEnquiryForm: React.FC<{ onOpenPrivacy?: () => void }> = ({ onOpenPrivacy }) => {
+  const [form, setForm] = useState({ name: '', email: '', business: '', sector: '', stage: '', message: '' });
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [error, setError] = useState('');
+  const set = (field: keyof typeof form) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    setForm((current) => ({ ...current, [field]: event.target.value }));
+
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setStatus('sending');
+    setError('');
+    const website = String(new FormData(event.currentTarget).get('website') || '');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'founders', ...form, website }),
+      });
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null) as { error?: string } | null;
+        throw new Error(payload?.error || 'We could not send your enquiry just now.');
+      }
+      setStatus('sent');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'We could not send your enquiry just now.');
+      setStatus('error');
+    }
+  };
+
+  return (
+    <div className="mt-8 max-w-2xl overflow-hidden rounded-md shadow-xl shadow-black/25">
+      <div className="bg-[#101f32] px-6 py-3"><span className={`${serif} text-2xl text-white`}><span className="text-[#c8a65a]">HTB</span> Founders Club</span></div>
+      <div className="bg-[#faf8f3] px-6 py-8 text-[#17191d] sm:px-8">
+        {status === 'sent' ? (
+          <div role="status">
+            <h3 className={`${serif} text-3xl leading-tight`}>Thank you, your enquiry is on its way.</h3>
+            <p className="mt-3 text-slate-700">We will send the membership details to {form.email}. If you do not hear from us within two working days, email founders@htbconsults.com.</p>
+          </div>
+        ) : (
+          <form onSubmit={submit}>
+            <h3 className={`${serif} text-3xl leading-tight sm:text-4xl`}>Enquire about founding membership</h3>
+            <p className="mt-3 text-slate-700">Tell us a little about yourself so we can send you the membership details.</p>
+            <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+              <label htmlFor="foundersWebsite">Leave this field blank</label>
+              <input id="foundersWebsite" name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+            <div className="mt-6 space-y-5">
+              <div><label htmlFor="foundersName" className={labelClass}>Full name</label><input id="foundersName" required maxLength={120} autoComplete="name" value={form.name} onChange={set('name')} className={inputClass} /></div>
+              <div><label htmlFor="foundersEmail" className={labelClass}>Email address</label><input id="foundersEmail" type="email" required maxLength={254} autoComplete="email" value={form.email} onChange={set('email')} className={inputClass} /></div>
+              <div><label htmlFor="foundersBusiness" className={labelClass}>Business name or working title <span className="font-normal">(optional)</span></label><input id="foundersBusiness" maxLength={160} autoComplete="organization" value={form.business} onChange={set('business')} className={inputClass} /></div>
+              <div><label htmlFor="foundersSector" className={labelClass}>Industry or sector</label>
+                <select id="foundersSector" required value={form.sector} onChange={set('sector')} className={inputClass}><option value="" disabled>Select your sector</option>{SECTORS.map((s) => <option key={s}>{s}</option>)}</select></div>
+              <div><label htmlFor="foundersStage" className={labelClass}>Business stage</label>
+                <select id="foundersStage" required value={form.stage} onChange={set('stage')} className={inputClass}><option value="" disabled>Select your business stage</option>{STAGES.map((s) => <option key={s}>{s}</option>)}</select></div>
+              <div><label htmlFor="foundersMessage" className={labelClass}>Your message (optional)</label>
+                <p id="foundersMessageHint" className="mt-1 text-sm text-slate-600">Tell us about yourself or ask a question about membership.</p>
+                <textarea id="foundersMessage" rows={4} maxLength={MESSAGE_LIMIT} aria-describedby="foundersMessageHint foundersMessageCount" value={form.message} onChange={set('message')} className={inputClass} />
+                <p id="foundersMessageCount" className="mt-1 text-sm text-slate-600" aria-live="polite">{form.message.length} / {MESSAGE_LIMIT}</p></div>
+            </div>
+            {status === 'error' && <p role="alert" className="mt-5 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">{error} You can also email founders@htbconsults.com.</p>}
+            <button type="submit" disabled={status === 'sending'} className={`${serif} mt-6 w-full rounded-md bg-[#c8a65a] px-5 py-4 text-2xl font-bold text-[#162438] hover:bg-[#e0c283] disabled:opacity-60`}>{status === 'sending' ? 'Sending…' : 'Send my enquiry'}</button>
+            <button type="button" onClick={onOpenPrivacy} className="mt-4 text-[#17191d] underline underline-offset-4">Privacy notice</button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const Label: React.FC<{ children: React.ReactNode; dark?: boolean }> = ({ children, dark }) => (
   <div className={`flex items-center gap-3 text-sm font-bold uppercase tracking-[0.15em] before:block before:h-px before:w-8 before:bg-current ${dark ? 'text-[#735321]' : 'text-[#e1c484]'}`}>{children}</div>
@@ -17,7 +91,7 @@ const Card: React.FC<{ title: string; children: React.ReactNode; large?: boolean
   </article>
 );
 
-export const FoundersClubPage: React.FC = () => (
+export const FoundersClubPage: React.FC<{ onOpenPrivacy?: () => void }> = ({ onOpenPrivacy }) => (
   <div className="bg-[#faf8f3] text-[#17191d]">
     <section data-nav-glass className="grid bg-gradient-to-br from-[#182f4d] to-[#101e2f] pt-20 text-[#fffaf1] md:grid-cols-2">
       <div className="self-center px-6 py-14 sm:px-10 lg:py-24 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
@@ -103,11 +177,10 @@ export const FoundersClubPage: React.FC = () => (
         <img src={doorImage} alt="A glimpse into the founders’ meeting through the open doorway." className="absolute inset-0 h-full w-full object-cover object-[center_45%]" />
       </div>
       <div className="px-6 py-14 sm:px-10 lg:py-20">
-        <Label>Paid membership</Label>
-        <h2 className={`${serif} mt-4 text-4xl leading-[1.07] tracking-tight lg:text-6xl`}>Interested in a seat at the <em className="text-[#dfc080]">table?</em></h2>
+        <h2 className={`${serif} text-4xl leading-[1.07] tracking-tight lg:text-6xl`}>Interested in a seat at the <em className="text-[#dfc080]">table?</em></h2>
         <p className="mt-5 max-w-xl text-slate-200">Considering paid membership? Ask about the fee, how often members meet and how you can bring a decision to the table. You are welcome to include a question about your business when you enquire.</p>
-        <a href={enquiryHref} className="mt-6 inline-block bg-[#c8a65a] px-5 py-3 font-bold text-[#162438] hover:bg-[#e0c283]">Request membership details</a>
-        <p className="mt-4 text-sm text-slate-300">Email info@htbconsults.com. There is no charge or commitment to enquire.</p>
+        <p className="mt-4 text-sm text-slate-300">Prefer email? Write to <a href="mailto:founders@htbconsults.com" className="underline underline-offset-4">founders@htbconsults.com</a>. There is no charge or commitment to enquire.</p>
+        <FoundersEnquiryForm onOpenPrivacy={onOpenPrivacy} />
       </div>
     </section>
   </div>
