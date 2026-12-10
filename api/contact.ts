@@ -19,6 +19,7 @@ declare const process: {
 };
 
 const DEFAULT_RECIPIENT = 'info@htbconsults.com';
+const FOUNDERS_RECIPIENT = 'founders@htbconsults.com';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
@@ -46,10 +47,8 @@ const getClientAddress = (headers: ApiRequest['headers']): string => {
   return typeof firstAddress === 'string' ? firstAddress.split(',')[0].trim().slice(0, 64) || 'unknown' : 'unknown';
 };
 
-const getSmtpTransport = () => {
+const getSmtpTransport = (user: string, password: string) => {
   const host = getText(process.env.SMTP_HOST);
-  const user = getText(process.env.SMTP_USER);
-  const password = process.env.SMTP_PASSWORD || '';
   const port = Number(process.env.SMTP_PORT || 465);
   const secure = getText(process.env.SMTP_SECURE).toLowerCase() !== 'false';
 
@@ -92,7 +91,8 @@ export default async function handler(request: ApiRequest, response: ApiResponse
 
   const type = body.type;
   const isBooking = type === 'booking';
-  if (type !== 'enquiry' && !isBooking) {
+  const isFounders = type === 'founders';
+  if (type !== 'enquiry' && !isBooking && !isFounders) {
     response.status(400).json({ error: 'Please check the submitted details and try again.' });
     return;
   }
@@ -105,8 +105,19 @@ export default async function handler(request: ApiRequest, response: ApiResponse
   const date = getText(body.date);
   const timeSlot = getText(body.timeSlot);
   const notes = getText(body.notes);
+  const business = getText(body.business);
+  const sector = getText(body.sector);
+  const stage = getText(body.stage);
 
-  const validFields =
+  const validFields = isFounders
+    ? isWithinLimit(body.name, 120, true) &&
+      isWithinLimit(body.email, 254, true) &&
+      isWithinLimit(body.business, 160) &&
+      isWithinLimit(body.sector, 80, true) &&
+      isWithinLimit(body.stage, 80, true) &&
+      isWithinLimit(body.message, 500) &&
+      EMAIL_PATTERN.test(email)
+    :
     isWithinLimit(body.name, 120, true) &&
     isWithinLimit(body.email, 254, true) &&
     isWithinLimit(body.organisation, 160) &&
@@ -143,20 +154,38 @@ export default async function handler(request: ApiRequest, response: ApiResponse
     }
   }
 
-  const smtpUser = getText(process.env.SMTP_USER);
-  const from = getText(process.env.CONTACT_FROM_EMAIL) || smtpUser;
-  const to = getText(process.env.CONTACT_TO_EMAIL) || DEFAULT_RECIPIENT;
+  // Founders Club enquiries send from the founders@ mailbox once its login is set, otherwise through the main mailbox.
+  const foundersUser = isFounders ? getText(process.env.FOUNDERS_SMTP_USER) : '';
+  const foundersPassword = foundersUser ? process.env.FOUNDERS_SMTP_PASSWORD || '' : '';
+  const useFoundersMailbox = Boolean(foundersUser && foundersPassword);
+  const smtpUser = useFoundersMailbox ? foundersUser : getText(process.env.SMTP_USER);
+  const smtpPassword = useFoundersMailbox ? foundersPassword : process.env.SMTP_PASSWORD || '';
+  const from = useFoundersMailbox
+    ? `HTB Founders Club <${foundersUser}>`
+    : getText(process.env.CONTACT_FROM_EMAIL) || smtpUser;
+  const to = isFounders
+    ? getText(process.env.FOUNDERS_TO_EMAIL) || FOUNDERS_RECIPIENT
+    : getText(process.env.CONTACT_TO_EMAIL) || DEFAULT_RECIPIENT;
   const fromAddress = from.match(/<([^<>]+)>$/)?.[1] || from;
-  const transporter = getSmtpTransport();
+  const transporter = getSmtpTransport(smtpUser, smtpPassword);
   if (!transporter || !smtpUser || !from || from.length > 200 || /[\r\n]/.test(from) || !EMAIL_PATTERN.test(fromAddress) || !EMAIL_PATTERN.test(to)) {
     response.status(503).json({
-      error: `Online email delivery is not configured yet. Please email ${DEFAULT_RECIPIENT} directly.`,
+      error: `Online email delivery is not configured yet. Please email ${isFounders ? FOUNDERS_RECIPIENT : DEFAULT_RECIPIENT} directly.`,
     });
     return;
   }
 
-  const subject = isBooking ? 'Website consultation request' : 'Website enquiry';
-  const details = isBooking
+  const subject = isFounders ? `Founders Club membership enquiry from ${name}` : isBooking ? 'Website consultation request' : 'Website enquiry';
+  const details = isFounders
+    ? [
+        `Business name or working title: ${business || 'Not provided'}`,
+        `Industry or sector: ${sector}`,
+        `Business stage: ${stage}`,
+        '',
+        'Message:',
+        message || 'None',
+      ]
+    : isBooking
     ? [
         `Preferred date: ${date}`,
         `Preferred time: ${timeSlot} (UK time)`,
@@ -172,12 +201,13 @@ export default async function handler(request: ApiRequest, response: ApiResponse
         'Message:',
         message,
       ];
-  const text = [`New ${isBooking ? 'consultation request' : 'website enquiry'} for HTB Consult`, '', `Name: ${name}`, `Email: ${email}`, ...details].join('\n');
+  const heading = isFounders ? 'New Founders Club membership enquiry' : isBooking ? 'New consultation request' : 'New website enquiry';
+  const text = [isFounders ? heading : `New ${isBooking ? 'consultation request' : 'website enquiry'} for HTB Consult`, '', `Name: ${name}`, `Email: ${email}`, ...details].join('\n');
   const htmlDetails = details
     .map((line) => (line ? `<p style="margin:0 0 8px">${escapeHtml(line).replace(/\n/g, '<br />')}</p>` : '<br />'))
     .join('');
   const html = [
-    `<h2>${isBooking ? 'New consultation request' : 'New website enquiry'}</h2>`,
+    `<h2>${heading}</h2>`,
     `<p><strong>Name:</strong> ${escapeHtml(name)}</p>`,
     `<p><strong>Email:</strong> ${escapeHtml(email)}</p>`,
     htmlDetails,
