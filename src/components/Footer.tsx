@@ -42,6 +42,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPolicy }) => {
               <li><Link to="/about#approach" className="focus-visible-brand rounded-sm hover:text-white">Our Approach</Link></li>
               <li><Link to="/case-studies" className="focus-visible-brand rounded-sm hover:text-white">Case Studies</Link></li>
               <li><Link to="/insights" className="focus-visible-brand rounded-sm hover:text-white">Insights & Articles</Link></li>
+              <li><Link to="/foundersclub" className="focus-visible-brand rounded-sm hover:text-white">Founders Club</Link></li>
               <li><a href={ACADEMY_SITE_URL} target="_blank" rel="noopener noreferrer" className="focus-visible-brand rounded-sm hover:text-white">Academy</a></li>
               <li><Link to="/contact" className="focus-visible-brand rounded-sm hover:text-white">Contact</Link></li>
             </ul>
