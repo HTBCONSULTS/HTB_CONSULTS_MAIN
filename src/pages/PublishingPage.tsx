@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { ArrowRight, ExternalLink, PenLine, Printer, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import coverImage from '../assets/images/publishing/mindset-before-skillset-cover.webp';
 import { ACADEMY_SITE_URL, SITE_METADATA } from '../config/siteData';
 
-const COVER_SIDE = 'https://res.cloudinary.com/bwn3ul0x/image/upload/v1798682561/mindset-before-skillset-side-image.webp';
-const COVER_STRAIGHT = 'https://res.cloudinary.com/bwn3ul0x/image/upload/v1798682561/mindset-before-skillset-stright-image.webp';
 
 const BOOK = {
   title: 'Mindset Before Skillset®',
@@ -58,7 +57,7 @@ export const PublishingPage: React.FC = () => {
             </div>
           </div>
           <figure className="lg:col-span-5" data-reveal>
-            <img src={COVER_SIDE} alt="Mindset Before Skillset book cover" className="mx-auto h-auto w-full max-w-md drop-shadow-2xl" />
+            <img src={coverImage} alt="Mindset Before Skillset book cover" width={776} height={1177} className="mx-auto h-auto w-full max-w-[18rem] rounded-sm shadow-2xl shadow-black/50 sm:max-w-xs" />
             <figcaption className="mt-4 text-center text-sm text-slate-300">
               <span className="font-semibold text-[#FFB81C]">Our first published title</span> · Part of the HTB Consult family
             </figcaption>
@@ -90,7 +89,7 @@ export const PublishingPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-reveal>
           <p className={eyebrow}><span className="h-px w-7 bg-[#FFB81C]" aria-hidden="true" />Featured title</p>
           <div className="htb-glass-panel grid items-center gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-12">
-            <img src={COVER_STRAIGHT} alt="Mindset Before Skillset book cover" className="mx-auto h-auto w-full max-w-xs rounded-md shadow-xl shadow-[#001F3F]/20" loading="lazy" />
+            <img src={coverImage} alt="Mindset Before Skillset book cover" width={776} height={1177} className="mx-auto h-auto w-full max-w-xs rounded-sm shadow-xl shadow-[#001F3F]/25" loading="lazy" />
             <div>
               <h2 id="books-heading" className="font-editorial text-3xl font-medium text-[#001F3F] sm:text-4xl lg:text-5xl">{BOOK.title}</h2>
               <p className="mt-2 text-lg italic text-[#31547A]">{BOOK.subtitle}</p>
