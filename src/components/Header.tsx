@@ -216,6 +216,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch, onOpenConsultation
 
           <Link to="/case-studies" aria-current={isRoute('/case-studies') ? 'page' : undefined} className={routeClass(isRoute('/case-studies'))}>Case Studies</Link>
           <Link to="/insights" aria-current={isRoute('/insights') ? 'page' : undefined} className={routeClass(isRoute('/insights'))}>Insights</Link>
+          <Link to="/publishing" aria-current={isRoute('/publishing') ? 'page' : undefined} className={routeClass(isRoute('/publishing'))}>Publishing</Link>
           <Link to="/foundersclub" aria-current={isRoute('/foundersclub') ? 'page' : undefined} className={routeClass(isRoute('/foundersclub'))}>Founders Club</Link>
           <a href={ACADEMY_SITE_URL} target="_blank" rel="noopener noreferrer" className={`${routeClass(false)} inline-flex items-center gap-1.5`}>
             Academy <ExternalLink className="h-3 w-3 text-slate-400" aria-hidden="true" />
@@ -364,6 +365,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch, onOpenConsultation
                 ['04', 'Case Studies', '/case-studies'],
                 ['05', 'Insights', '/insights'],
                 ['06', 'Founders Club', '/foundersclub'],
+                ['07', 'Publishing', '/publishing'],
               ].map(([number, label, path]) => {
                 const active = isRoute(path);
                 return (

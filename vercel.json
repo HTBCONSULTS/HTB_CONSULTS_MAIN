@@ -33,6 +33,10 @@
       "destination": "/contact/index.html"
     },
     {
+      "source": "/publishing",
+      "destination": "/publishing/index.html"
+    },
+    {
       "source": "/foundersclub",
       "destination": "/foundersclub/index.html"
     },

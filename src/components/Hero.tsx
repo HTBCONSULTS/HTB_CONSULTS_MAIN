@@ -44,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreServices, onDiscussProject 
           </h1>
 
           <p className="max-w-2xl text-base font-normal leading-relaxed text-slate-100 sm:text-lg lg:text-xl">
-            We help organisations solve complex challenges, define practical solutions and turn business ideas into measurable outcomes through business analysis, digital transformation and strategic delivery.
+            A business and digital transformation consultancy focused on strategy, responsible AI adoption and change. We help organisations turn complex challenges into practical solutions and measurable outcomes.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -63,7 +63,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreServices, onDiscussProject 
               className="focus-visible-brand inline-flex cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-md border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-white/20 active:bg-white/15"
             >
               <MessageSquare className="h-4 w-4 text-[#FFB81C]" />
-              <span>Discuss Your Project</span>
+              <span>Book an AI Readiness Consultation</span>
             </button>
           </div>
 
