@@ -53,6 +53,21 @@ export const FOUR_PILLARS = [
   },
 ];
 
+export const STRATEGIC_PRIORITIES = [
+  { title: 'AI Adoption & Enablement', description: 'Responsible, practical adoption of AI that starts from your business needs.' },
+  { title: 'Digital Transformation', description: 'Technology and software shaped around how your organisation works.' },
+  { title: 'Process & Continuous Improvement', description: 'Finding where work gets stuck and improving it step by step.' },
+  { title: 'Change Management & Workforce Development', description: 'Helping people adopt change and build the skills to sustain it.' },
+];
+
+export const AI_FRAMEWORK_STEPS = [
+  { title: 'Assess', description: 'Understand your goals, readiness and where AI could help.' },
+  { title: 'Analyse', description: 'Examine processes, data and constraints to find the real opportunities.' },
+  { title: 'Design', description: 'Shape practical, responsible solutions around your people and systems.' },
+  { title: 'Implement', description: 'Put the change into practice with your team.' },
+  { title: 'Improve', description: 'Review results and keep refining.' },
+];
+
 export const CORE_VALUES = [
   {
     title: 'Integrity',
@@ -567,6 +582,10 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
   '/services/process-improvement': {
     title: 'Business Process Improvement Consultancy | HTB Consult',
     description: 'Find where requests get held up, map handovers and test improvements with HTB Consult. Based in Chesterfield, serving Sheffield and organisations across the UK.',
+  },
+  '/publishing': {
+    title: 'HTB Consult Publishing | Books and Author Services',
+    description: 'An independent imprint for personal growth, leadership, entrepreneurship and professional learning. Explore our books and enquire about publishing with us.',
   },
   '/foundersclub': {
     title: 'HTB Founders Club | HTB Consult',

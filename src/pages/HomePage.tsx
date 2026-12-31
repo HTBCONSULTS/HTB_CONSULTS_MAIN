@@ -3,6 +3,8 @@ import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Hero } from '../components/Hero';
 import { TrustPillarsStrip } from '../components/TrustPillarsStrip';
+import { StrategicPrioritiesSection } from '../components/StrategicPrioritiesSection';
+import { AiFrameworkSection } from '../components/AiFrameworkSection';
 import { SERVICES } from '../config/siteData';
 import { VISUAL_ASSETS } from '../config/visualAssets';
 
@@ -15,6 +17,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onExploreServices, onDiscuss
   <>
     <Hero onExploreServices={onExploreServices} onDiscussProject={onDiscussProject} />
     <TrustPillarsStrip />
+    <StrategicPrioritiesSection />
 
     <section id="home-about" className="relative overflow-hidden bg-white bg-blueprint-subtle bg-blueprint-mobile-soft py-14 sm:py-16 lg:py-28">
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8" data-reveal>
@@ -97,6 +100,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onExploreServices, onDiscuss
         </div>
       </div>
     </section>
+
+    <AiFrameworkSection onBookConsultation={onDiscussProject} />
 
     <section id="home-featured-case-study" aria-labelledby="home-featured-case-study-heading" className="bg-white bg-blueprint-subtle bg-blueprint-mobile-soft py-14 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-reveal>
