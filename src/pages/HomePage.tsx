@@ -64,7 +64,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onExploreServices, onDiscuss
               What we do
             </p>
             <h2 className="font-editorial text-balance text-[clamp(1.8rem,7.5vw,3rem)] font-medium leading-[1.12] text-[#001F3F] sm:text-4xl lg:text-5xl">
-              Six ways to move your organisation forward.
+              Eight ways to move your organisation forward.
             </h2>
             <p className="mt-3 max-w-2xl text-[14px] leading-6 text-slate-600 sm:mt-4 sm:text-base sm:leading-relaxed">
               Explore the areas where we bring practical expertise. Every service has its own detailed section on the Services page.
