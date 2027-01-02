@@ -7,6 +7,8 @@ import userCaseStudySalesforce from '../assets/images/user-provided/unknown-3-ca
 import userCaseStudyHrCloud from '../assets/images/user-provided/unknown-4-case-study-hr-cloud.webp';
 import userAcademyHero from '../assets/images/user-provided/unknown-5-academy-hero.webp';
 import userCaseStudiesHero from '../assets/images/user-provided/unknown-6-case-studies-hero.webp';
+import caseAcademyPlatform from '../assets/images/case-studies/academy-digital-transformation.webp';
+import caseAiAdoption from '../assets/images/case-studies/ai-adoption-in-practice.webp';
 
 export const VISUAL_ASSETS = {
   homeHero: strategyMeeting,
@@ -23,4 +25,6 @@ export const VISUAL_ASSETS = {
   digitalCloud: userCaseStudySalesforce,
   projectRoadmap: userCaseStudyHrCloud,
   crmHealthcare: userCaseStudyCrm,
+  caseAcademyPlatform,
+  caseAiAdoption,
 } as const;
