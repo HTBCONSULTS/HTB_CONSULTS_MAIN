@@ -488,7 +488,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       { metric: 'Structured', label: 'Learner journey from discovery to course access' },
     ],
     technologies: ['Learning platform', 'Programme management', 'Change management'],
-    image: VISUAL_ASSETS.academyHero,
+    image: VISUAL_ASSETS.caseAcademyPlatform,
+    imageHasText: true,
   },
   {
     id: 'case-ai-adoption',
@@ -514,7 +515,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       { metric: 'Evaluating', label: 'Quantitative outcomes are still being measured' },
     ],
     technologies: ['AI-assisted analysis', 'Prototyping', 'Process documentation'],
-    image: VISUAL_ASSETS.strategyWorkshop,
+    image: VISUAL_ASSETS.caseAiAdoption,
+    imageHasText: true,
   },
 ];
 

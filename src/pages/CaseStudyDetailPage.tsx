@@ -21,7 +21,7 @@ export const CaseStudyDetailPage: React.FC = () => {
   return (
     <>
       <header className="relative isolate overflow-hidden bg-[#001F3F] pb-12 pt-28 text-white sm:pb-16 sm:pt-32">
-        {study.image && (
+        {study.image && !study.imageHasText && (
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-20 bg-cover bg-center opacity-35"

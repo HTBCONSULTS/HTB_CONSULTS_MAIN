@@ -76,14 +76,14 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
             >
               {/* Optional Visual Banner */}
               {study.image && (
-                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                <div className={`relative aspect-[4/3] overflow-hidden ${study.imageHasText ? 'bg-[#001F3F]' : 'bg-slate-100'}`}>
                   <img
                     src={study.image}
                     alt={`Illustrative stock photography for a ${study.sector} project`}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                    className={`w-full h-full transition-transform duration-500 ${study.imageHasText ? 'object-contain' : 'object-cover group-hover:scale-103'}`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${study.imageHasText ? 'from-[#001F3F]/80 via-transparent' : 'from-black/60'} to-transparent`} />
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white">
                     <span className="font-semibold text-[#FFB81C] uppercase tracking-wider text-[11px]">
                       {study.sector}

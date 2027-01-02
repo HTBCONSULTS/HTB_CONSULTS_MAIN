@@ -50,6 +50,8 @@ export interface CaseStudy {
   };
   technologies?: string[];
   image?: string;
+  /** The image already carries a title and logo, so it is not reused as the page header background. */
+  imageHasText?: boolean;
 }
 
 export interface InsightArticle {
