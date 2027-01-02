@@ -12,7 +12,7 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onBookConsulta
     <PageHero
       eyebrow="Case Studies"
       title="Consulting project case studies"
-      description="Explore how HTB supported a healthcare CRM implementation, a Salesforce enquiry journey and an HR cloud migration. Each project sets out the challenge, our role and the reported outcomes."
+      description="Explore how HTB supported a healthcare CRM implementation, a Salesforce enquiry journey and an HR cloud migration, and how we apply AI adoption and change management inside our own organisations. Each project sets out the challenge, our role and the outcomes so far."
       image={VISUAL_ASSETS.caseStudiesHero}
       ctaLabel="Discuss your project"
       ctaTo="/contact"
