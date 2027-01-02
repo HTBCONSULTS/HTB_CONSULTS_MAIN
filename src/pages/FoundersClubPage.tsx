@@ -7,13 +7,23 @@ const serif = 'font-serif font-normal';
 const SECTORS = ['Retail and e-commerce', 'Food and drink', 'Fashion and beauty', 'Health and wellbeing', 'Technology and software', 'Professional services', 'Creative and media', 'Education and training', 'Construction and property', 'Manufacturing', 'Hospitality and travel', 'Charity and social enterprise', 'Other'];
 const STAGES = ['Just an idea', 'Testing the idea', 'Recently launched', 'Trading and growing', 'Established business'];
 const MESSAGE_LIMIT = 500;
-const DOWNLOADS: { title: string; description: string; file: string; pages: string; featured?: boolean }[] = [
-  { title: '2027 Membership Guide', description: 'Membership options, prices and the Grand Patron portrait on two pages.', file: 'HTB-Founders-Club-Membership-Guide.pdf', pages: '2 pages', featured: true },
-  { title: 'Membership Terms and Conditions', description: 'What is included, how you pay, how to cancel and your cooling-off rights.', file: 'HTB-Founders-Club-Membership-Terms-and-Conditions.pdf', pages: '6 pages' },
-  { title: 'Constitution and Governance Policy', description: 'Who we are, how the Club is run and what members can expect.', file: 'HTB-Founders-Club-Constitution-and-Governance-Policy.pdf', pages: '3 pages' },
-  { title: 'Code of Conduct and Confidentiality Policy', description: 'How we behave at the table and how private information is protected.', file: 'HTB-Founders-Club-Code-of-Conduct-and-Confidentiality-Policy.pdf', pages: '5 pages' },
-  { title: 'Grand Patron and Artefact Ownership Policy', description: 'The Grand Patron package, the authenticated portrait and ownership.', file: 'HTB-Founders-Club-Grand-Patron-and-Artefact-Ownership-Policy.pdf', pages: '5 pages' },
-  { title: 'Conflict of Interest and Business Opportunities Policy', description: 'Declaring interests, fair introductions and investment safeguards.', file: 'HTB-Founders-Club-Conflict-of-Interest-and-Business-Opportunities-Policy.pdf', pages: '5 pages' },
+const DOWNLOAD_GROUPS: { id: string; number: string; title: string; description: string; docs: { title: string; description: string; file: string; pages: string }[] }[] = [
+  {
+    id: 'membership-guide', number: '01', title: 'Membership Guide', description: 'One document introducing the Club, its fees and benefits.',
+    docs: [
+      { title: '2027 Membership Guide', description: 'Membership options, prices and the Grand Patron portrait on two pages.', file: 'HTB-Founders-Club-Membership-Guide.pdf', pages: '2 pages' },
+    ],
+  },
+  {
+    id: 'membership-policies', number: '02', title: 'Membership Policies & Governance', description: 'The five public policy documents that apply to every member.',
+    docs: [
+      { title: 'Membership Terms and Conditions', description: 'What is included, how you pay, how to cancel and your cooling-off rights.', file: 'HTB-Founders-Club-Membership-Terms-and-Conditions.pdf', pages: '6 pages' },
+      { title: 'Constitution and Governance Policy', description: 'Who we are, how the Club is run and what members can expect.', file: 'HTB-Founders-Club-Constitution-and-Governance-Policy.pdf', pages: '3 pages' },
+      { title: 'Code of Conduct and Confidentiality Policy', description: 'How we behave at the table and how private information is protected.', file: 'HTB-Founders-Club-Code-of-Conduct-and-Confidentiality-Policy.pdf', pages: '5 pages' },
+      { title: 'Grand Patron and Artefact Ownership Policy', description: 'The Grand Patron package, the authenticated portrait and ownership.', file: 'HTB-Founders-Club-Grand-Patron-and-Artefact-Ownership-Policy.pdf', pages: '5 pages' },
+      { title: 'Conflict of Interest and Business Opportunities Policy', description: 'Declaring interests, fair introductions and investment safeguards.', file: 'HTB-Founders-Club-Conflict-of-Interest-and-Business-Opportunities-Policy.pdf', pages: '5 pages' },
+    ],
+  },
 ];
 
 const inputClass = 'mt-2 block w-full rounded-md border border-[#6b7280] bg-white px-4 py-3 text-base text-[#17191d] focus:border-[#142d4e] focus:outline-none focus:ring-2 focus:ring-[#c8a65a]';
@@ -110,6 +120,13 @@ export const FoundersClubPage: React.FC<{ onOpenPrivacy?: () => void }> = ({ onO
           <a href="#first-month" className="bg-[#c8a65a] px-5 py-3 font-bold text-[#162438] hover:bg-[#e0c283]">Explore paid membership</a>
           <a href="#token" className="underline underline-offset-4">Discover the token</a>
         </div>
+        <a href="#downloads" className="group mt-8 flex max-w-xl items-center justify-between gap-4 border border-[#c8a65a]/60 bg-white/5 px-5 py-4 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[#c8a65a]">
+          <span>
+            <span className="block text-xs font-bold uppercase tracking-[0.16em] text-[#dfc080]">Membership information &amp; governance</span>
+            <span className="mt-1 block text-sm text-slate-200">The membership guide and five public policies, ready to download.</span>
+          </span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-[#dfc080] transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v14m0 0l-5-5m5 5l5-5M4 21h16" /></svg>
+        </a>
       </div>
       <figure className="relative m-0 aspect-[1.55] md:aspect-auto md:min-h-[29rem]">
         <img src={tableImage} alt="Founders gathered in conversation around a warmly lit table, seen through an open door." className="absolute inset-0 h-full w-full object-cover" />
@@ -181,22 +198,33 @@ export const FoundersClubPage: React.FC<{ onOpenPrivacy?: () => void }> = ({ onO
     </section>
 
     <section id="downloads" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 sm:px-10 lg:py-24">
-      <Label dark>Downloads</Label>
+      <Label dark>Membership information &amp; governance</Label>
       <h2 className={`${serif} mt-4 text-4xl leading-[1.07] tracking-tight lg:text-6xl`}>Read it <em className="text-[#775722]">before you join.</em></h2>
       <p className="mt-5 max-w-2xl text-[#3f4650]">Download the membership guide and the policies that apply to every member. They are free to read, and registering interest commits you to nothing.</p>
-      <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {DOWNLOADS.map((doc) => (
-          <li key={doc.file} className={`flex flex-col rounded-lg border p-6 ${doc.featured ? 'border-[#775722] bg-[#fffaf1] md:col-span-2 lg:col-span-3' : 'border-[#d9d2c3] bg-white'}`}>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#775722]">PDF · {doc.pages}{doc.featured ? ' · Start here' : ''}</p>
-            <h3 className={`${serif} mt-2 text-2xl leading-snug text-[#17191d]`}>{doc.title}</h3>
-            <p className="mt-2 flex-1 text-[#3f4650]">{doc.description}</p>
-            <a href={`/founders-club/${doc.file}`} download className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-md bg-[#142d4e] px-5 py-3 text-sm font-bold text-white hover:bg-[#1d3d68] focus:outline-none focus:ring-2 focus:ring-[#775722] focus:ring-offset-2">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" /></svg>
-              Download {doc.featured ? 'the guide' : 'PDF'}
-            </a>
-          </li>
+      <div className="mt-12 space-y-14">
+        {DOWNLOAD_GROUPS.map((group) => (
+          <div key={group.id} id={group.id} className="scroll-mt-24">
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 border-[#775722] pb-3">
+              <span className={`${serif} text-3xl text-[#775722]`}>{group.number}</span>
+              <h3 className={`${serif} text-3xl leading-tight text-[#17191d] lg:text-4xl`}>{group.title}</h3>
+              <p className="w-full text-[#3f4650] sm:ml-auto sm:w-auto">{group.description}</p>
+            </div>
+            <ul className={`mt-6 grid gap-6 ${group.docs.length > 1 ? 'md:grid-cols-2 lg:grid-cols-3' : 'max-w-xl'}`}>
+              {group.docs.map((doc) => (
+                <li key={doc.file} className="flex flex-col rounded-lg border border-[#d9d2c3] bg-white p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#775722]">PDF · {doc.pages}</p>
+                  <h4 className={`${serif} mt-2 text-2xl leading-snug text-[#17191d]`}>{doc.title}</h4>
+                  <p className="mt-2 flex-1 text-[#3f4650]">{doc.description}</p>
+                  <a href={`/founders-club/${doc.file}`} download className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-md bg-[#142d4e] px-5 py-3 text-sm font-bold text-white hover:bg-[#1d3d68] focus:outline-none focus:ring-2 focus:ring-[#775722] focus:ring-offset-2">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" /></svg>
+                    Download PDF
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
 
     <section id="membership" className="grid scroll-mt-24 bg-[#142d4e] text-[#fffaf1] md:grid-cols-[1fr_2fr]">
