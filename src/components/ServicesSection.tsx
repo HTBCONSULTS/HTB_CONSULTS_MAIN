@@ -51,7 +51,7 @@ interface ServicesSectionProps {
 }
 
 // Icon dictionary matching service requirements
-const ICON_COMPONENTS: Record<string, React.ElementType> = {
+export const ICON_COMPONENTS: Record<string, React.ElementType> = {
   TrendingUp,
   FileCheck,
   Cpu,
@@ -113,7 +113,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               <span className="text-[#FFB81C] italic">lasting results.</span>
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-              Six core services, designed to help organisations plan, improve, transform and deliver with confidence.
+              Eight core services, designed to help organisations plan, improve, transform and deliver with confidence.
             </p>
           </div>
 
@@ -165,7 +165,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 <div className="htb-glass-panel flex flex-col lg:flex-row lg:items-end justify-between gap-6 rounded-2xl p-5 sm:p-8">
                   <div className="max-w-3xl">
                     <div className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#B45309] mb-2">
-                      <span>Service 0{index + 1} of 06</span>
+                      <span>Service {String(index + 1).padStart(2, "0")} of {String(SERVICES.length).padStart(2, "0")}</span>
                       <span aria-hidden="true">·</span>
                       <span>HTB Consult</span>
                     </div>

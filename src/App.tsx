@@ -11,6 +11,7 @@ import { PolicyModal } from './components/PolicyModal';
 import { SERVICES, CASE_STUDIES, INSIGHTS_ARTICLES, INSIGHTS_PAGE_SEO, PAGE_SEO, SITE_SEO } from './config/siteData';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
+import { FeaturedServicePage } from './pages/FeaturedServicePage';
 import { ProcessImprovementPage } from './pages/ProcessImprovementPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { CaseStudiesPage } from './pages/CaseStudiesPage';
@@ -207,6 +208,8 @@ export const SiteApp: React.FC = () => {
           <Route path="/about" element={<AboutPage onLearnMoreServices={() => navigate('/services')} onBookConsultation={() => goToContact()} />} />
           {servicePages.map(page => <Route key={page.path} path={page.path} element={<ConsultancyServicePage page={page} />} />)}
           <Route path="/services/process-improvement" element={<ProcessImprovementPage />} />
+          <Route path="/services/ai-adoption" element={<FeaturedServicePage serviceId="service-ai" />} />
+          <Route path="/services/change-management" element={<FeaturedServicePage serviceId="service-change" />} />
           <Route path="/services" element={<ServicesPage activeServiceId={activeServiceId} onSelectServiceForEnquiry={(name) => goToContact(name)} onOpenConsultation={() => goToContact()} />} />
           <Route path="/case-studies" element={<CaseStudiesPage onBookConsultation={() => goToContact()} />} />
           <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
